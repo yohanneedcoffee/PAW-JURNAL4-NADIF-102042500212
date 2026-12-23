@@ -128,23 +128,25 @@ class DatabaseSeeder extends Seeder
             ]
         );
 
-        // Submission 1: sudah dinilai dosen
+                // Submission 1: sudah dinilai dosen
         Submission::updateOrCreate(
-            ['assignment_id' => $tugas1->id, 'student_id' => $mahasiswa1->id],
+            ['assignment_id' => $tugas1->id, 'user_id' => $mahasiswa1->id],
             [
                 'jawaban' => 'Sudah dibuat 3 route (GET /, GET /courses, POST /courses) beserta controllernya.',
                 'nilai' => 85,
                 'catatan_dosen' => 'Bagus, struktur route sudah rapi. Tambahkan validasi input pada POST.',
+                'submitted_at' => now(),
             ]
         );
 
         // Submission 2: belum dinilai
         Submission::updateOrCreate(
-            ['assignment_id' => $tugas2->id, 'student_id' => $mahasiswa2->id],
+            ['assignment_id' => $tugas2->id, 'user_id' => $mahasiswa2->id],
             [
                 'jawaban' => 'Hasil normalisasi 1NF, 2NF, dan 3NF terlampir beserta tabel akhirnya.',
                 'nilai' => null,
                 'catatan_dosen' => null,
+                'submitted_at' => now(),
             ]
         );
     }
